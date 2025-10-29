@@ -1,7 +1,7 @@
 package org.jcrawler.utils;
 
 public class IgnorableTokens {
-
+    /*array containing all tokens to ignore when adding it to the table */
     static String[] ignorableTokens = 
     {
         "a", "an", "the", "and", "or", "but", "if", "then", "else", "is", 
@@ -14,7 +14,7 @@ public class IgnorableTokens {
         "not", "so", "too", "very", "just", "only", "can", "will", "would", 
         "should", "could", "may", "might", "must", "shall", "also", "see", "ohh", "wow", "hurray"
     };
-
+    /*checks for ignorable tokens */
     public static boolean includes(String item) {
         for (String ignorableToken : ignorableTokens) {
             if (item.equals(ignorableToken)) {

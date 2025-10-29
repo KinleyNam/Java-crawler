@@ -26,7 +26,7 @@ public class Crawler implements Runnable {
 
     @Override
     public void run() {
-        while (true) {
+        while (true) {//runs infinitely until stopped 
             try {
                 String url = frontierQueue.take();
                 System.out.println("crawling: " + url);
@@ -34,8 +34,8 @@ public class Crawler implements Runnable {
                 Document doc=res.parse();
                 int statusCode= res.statusCode();
                 String domain= doc.baseUri().split("/")[2];
-                hashSet.add(url);
-                parserQueue.put(doc);
+                hashSet.add(url);//adds url to the hashset
+                parserQueue.put(doc);//adds new document to the parser queue
                 System.out.println("crawled: " + doc.location() + " Status: " + statusCode);
 
                 // db interaction
@@ -45,7 +45,7 @@ public class Crawler implements Runnable {
                 pstmt.setString(1, url); //set url
                 pstmt.setInt(2, statusCode);//set response code
                 pstmt.setString(3, domain);//set domain
-                pstmt.executeUpdate();
+                pstmt.executeUpdate();//INSERT OR IGNORE the values to the urls table
             } catch (UncheckedIOException | IOException e) {
                 System.err.println("IoException in crawler: " + e.getMessage());
             } catch (ValidationException e) {

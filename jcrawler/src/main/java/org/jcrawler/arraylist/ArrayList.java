@@ -11,6 +11,7 @@ public class ArrayList{/*used for managing url containing user specified tokens.
 
     private URL[] urls= new URL[10];
     int size=0;
+    /*Enlarge the size URL array by half if it reach max capicity */
     private void grow(){
         int initialCapacity=urls.length;
         int additionalCapacity= initialCapacity / 2;
@@ -18,7 +19,7 @@ public class ArrayList{/*used for managing url containing user specified tokens.
         System.arraycopy(urls, 0, newArr, 0, urls.length);
         urls=newArr;
     }
-
+    /*used to push urls in the URL array and increses the count by 1 if url already exist */
     public void push(String url){
         if(size == urls.length) grow();
         for(int i=0; i<size; i++){
@@ -38,7 +39,6 @@ public class ArrayList{/*used for managing url containing user specified tokens.
         arr[i]= arr[j];
         arr[j]= tmp;
     }
-
     private int partition(URL[] arr, int low, int high){
         URL pivot= arr[high];
         int i=low - 1;
@@ -51,7 +51,7 @@ public class ArrayList{/*used for managing url containing user specified tokens.
         swap(arr, i+1, high);
         return i + 1;
     }
-
+    /*used to sort the url in the array by descending order(high count to low count) */
     private void quickSort(URL[] arr, int low, int high){
         if(low<high){
             int pivot= partition(arr, low, high);

@@ -25,20 +25,20 @@ public class Parser implements Runnable {
 
     @Override
     public void run() {
-        while (true) {
+        while (true) {//runs infinitely until stopped
             try {
                 Document doc = parserQueue.take();
-                Elements links = doc.select("a");
-                Elements headers = doc.select("h1, h2, h3");
+                Elements links = doc.select("a");//extracts all the <a> tags
+                Elements headers = doc.select("h1, h2, h3");//extracts all the header tags
                 Db dbConnection= new Db();
                 String insertQuery= "INSERT OR IGNORE INTO crawler_data (token, url) VALUES (?, ?)";
                 PreparedStatement pstmt= dbConnection.con.prepareStatement(insertQuery);
-
+                /*converts headers into tokens and inserts it into the crawler_data table */
                 for (Element header : headers) {
                     String h = header.text();
                     String[] tokens = h.split(" ");
                     for(String token: tokens){
-                        if(!IgnorableTokens.includes(token.toLowerCase())){
+                        if(!IgnorableTokens.includes(token.toLowerCase())){//excludes all tokens in the ignorableTokens array
                             pstmt.setString(1, token.toLowerCase());
                             pstmt.setString(2, doc.location());
                             pstmt.executeUpdate();
@@ -55,6 +55,7 @@ public class Parser implements Runnable {
 
                 for (Element link : links) {
                     String linkHref = link.attr("abs:href");
+                    /*extracts all the url from the <a>tags that starts with http or https and insert it into the frontierQueue */
                     if (!(hashSet.contains(linkHref)) && !(linkHref.equals(" ") || linkHref.equals("")) && (linkHref.startsWith("http://") || linkHref.startsWith("https://"))) {
                         frontierQueue.put(linkHref);
                     }

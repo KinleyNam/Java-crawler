@@ -5,7 +5,7 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 
 public class Db{
-    public Connection con;
+    public Connection con;//con holds the connection to the db
     public Db(){
         try{
             String jdbcUrl= "jdbc:sqlite:jcrawler.db";

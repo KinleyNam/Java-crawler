@@ -7,11 +7,11 @@ public class HashSet{
         Node next;
     }
     private Node hashtab[]=new Node[HASH_SIZE];
-
+    /*computes a hash index for the input */
     private int hash(String input){
-        return (input.hashCode() & 0x7fffffff) % HASH_SIZE;
+        return (input.hashCode() & 0x7fffffff) % HASH_SIZE;//& 0x7fffffff ensures that has is positive
     }
-
+    /*adds the new node to the chain */
     public void add(String url){
         int hashValue= hash(url);
         for(Node current= hashtab[hashValue]; current!=null; current=current.next){
@@ -22,7 +22,7 @@ public class HashSet{
         node.next= hashtab[hashValue];
         hashtab[hashValue]= node;
     }
-
+    /*checks for hash */
     public boolean contains(String url){
         int hashValue= hash(url);
         for(Node current= hashtab[hashValue]; current!=null; current=current.next){
@@ -32,7 +32,7 @@ public class HashSet{
         }
         return false;
     }
-
+    
     public void clear(){
         hashtab= new Node[HASH_SIZE];
     }
