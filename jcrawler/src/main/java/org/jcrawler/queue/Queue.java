@@ -81,4 +81,12 @@ public class Queue<E>{/*by default {@code E extends Object} */
     public int availableCapacity(){
         return MAX_QUEUE_SIZE - size;
     }
+    public synchronized void clear() {
+        head = null;
+        tail = null;
+        size = 0;
+        notifyAll(); 
+    }
+
+
 }

@@ -69,4 +69,15 @@ public class ArrayList{/*used for managing url containing user specified tokens.
             System.out.println(urls[i].url + "\t count: " + urls[i].count);
         }
     }
+    public int getSize() {
+        return size;
+    }
+
+    public String getUrl(int index) {
+        return urls[index].url;
+    }
+
+    public int getCount(int index) {
+        return urls[index].count;
+    }
 }
